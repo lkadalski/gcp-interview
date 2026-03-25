@@ -1,0 +1,6 @@
+apiVersion: v2
+name: spring-boot-api
+description: Helm Chart for Spring Boot API deployment
+type: application
+version: 1.0.0
+appVersion: "stable"

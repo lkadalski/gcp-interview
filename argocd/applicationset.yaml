@@ -1,0 +1,50 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: spring-boot-api
+  namespace: argocd
+spec:
+  goTemplate: true
+  generators:
+    - list:
+        elements:
+          - env: dev
+            cluster: dev-global-cluster-0
+            server: dev-global-cluster-0
+            namespace: spring-boot-api-dev
+            project: spring-boot-api-dev
+          - env: prd
+            cluster: prd-global-cluster-5
+            server: prd-global-cluster-5
+            namespace: spring-boot-api-prd
+            project: spring-boot-api-prd
+  template:
+    metadata:
+      name: "spring-boot-api-{{ .env }}"
+    spec:
+      project: "{{ .project }}"
+      sources:
+        # Source 1: Helm Chart
+        - repoURL: https://github.com/lkadalski/gcp-interview
+          targetRevision: HEAD
+          path: helm-chart
+          helm:
+            valueFiles:
+              - $values/values/{{ .env }}/values.yaml
+
+        # Source 2: Environment-specific values (separate repo/path)
+        - repoURL: https://github.com/lkadalski/gcp-interview
+          targetRevision: HEAD
+          ref: values
+
+      destination:
+        server: "{{ .server }}"
+        namespace: "{{ .namespace }}"
+
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true

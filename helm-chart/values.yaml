@@ -1,0 +1,37 @@
+replicaCount: 1
+
+image:
+  repository: busybox
+  tag: stable
+  pullPolicy: IfNotPresent
+
+nameOverride: ""
+fullnameOverride: ""
+
+namespace: spring-boot-api
+
+springProfile: dev
+
+ingress:
+  host: api.dev.example.com
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "128Mi"
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
+
+service:
+  type: ClusterIP
+  ports:
+    - name: api
+      port: 8080
+      targetPort: 8080
+    - name: logs
+      port: 8081
+      targetPort: 8081
+    - name: soap
+      port: 8082
+      targetPort: 8082

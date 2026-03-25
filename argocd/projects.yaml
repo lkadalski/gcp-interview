@@ -1,0 +1,32 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: spring-boot-api-dev
+  namespace: argocd
+spec:
+  description: Spring Boot API - Development
+  sourceRepos:
+    - https://github.com/lkadalski/gcp-interview
+  destinations:
+    - server: dev-global-cluster-0
+      namespace: spring-boot-api-dev
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: spring-boot-api-prd
+  namespace: argocd
+spec:
+  description: Spring Boot API - Production
+  sourceRepos:
+    - https://github.com/lkadalski/gcp-interview
+  destinations:
+    - server: prd-global-cluster-5
+      namespace: spring-boot-api-prd
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace

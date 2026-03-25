@@ -1,0 +1,16 @@
+replicaCount: 3
+
+springProfile: dev
+
+namespace: spring-boot-api-dev
+
+ingress:
+  host: api.dev.example.com
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "128Mi"
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
